@@ -1,0 +1,21 @@
+# Environment & secrets
+.env
+*.env
+*.env.local
+
+# Go
+blog-api/tmp/
+blog-api/bin/
+*.exe
+
+# Node & Next.js
+node_modules/
+.next/
+dist/
+out/
+build/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

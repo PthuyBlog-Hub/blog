@@ -1,0 +1,104 @@
+package router
+
+import (
+    "net/http"
+
+    "github.com/gin-gonic/gin"
+	"github.com/PthuyBlog-Hub/blog-api/internal/config"
+	"github.com/PthuyBlog-Hub/blog-api/internal/handlers"
+    "github.com/PthuyBlog-Hub/blog-api/internal/middleware"
+    swaggerFiles "github.com/swaggo/files"
+    ginSwagger "github.com/swaggo/gin-swagger"
+    "log"
+    "github.com/PthuyBlog-Hub/blog-api/internal/services"
+)
+
+func Setup(cfg *config.Config) *gin.Engine {
+    r := gin.Default()
+
+    r.GET("/health", func(c *gin.Context) {
+        c.JSON(http.StatusOK, gin.H{
+            "status":  "ok",
+            "message": "Blog API is running 🚀",
+        })
+    })
+
+    // Swagger UI (fallback)
+    r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+
+    // Scalar UI (đẹp hơn) — serve HTML inline
+    r.GET("/docs", func(c *gin.Context) {
+        c.Data(http.StatusOK, "text/html; charset=utf-8", []byte(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Blog API Docs</title>
+            <meta charset="utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        </head>
+        <body>
+            <script id="api-reference" data-url="/swagger/doc.json"></script>
+            <script>
+                document.getElementById('api-reference').dataset.configuration = JSON.stringify({
+                    authentication: {
+                        preferredSecurityScheme: 'BearerAuth',
+                        apiKey: {
+                            token: 'Bearer '
+                        }
+                    }
+                })
+            </script>
+            <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+        </body>
+        </html>`))
+    })
+
+    cloudinaryService, err := services.NewCloudinaryService(cfg)
+    if err != nil {
+        log.Fatal("❌ Không thể khởi tạo Cloudinary:", err)
+    }
+
+	// API v1
+    v1 := r.Group("/api/v1")
+    {
+        authHandler := handlers.NewAuthHandler(cfg)
+        auth := v1.Group("/auth")
+        {
+            auth.POST("/register", authHandler.Register)
+            auth.POST("/login", authHandler.Login)
+        }
+
+        postHandler := handlers.NewPostHandler()
+        posts := v1.Group("/posts")
+        {
+            posts.GET("/", middleware.OptionalAuth(cfg.JWTSecret), postHandler.GetPosts)
+            posts.GET("/:slug", middleware.OptionalAuth(cfg.JWTSecret), postHandler.GetPostbySlug)
+            protected := posts.Group("")
+            protected.Use(middleware.AuthRequired(cfg.JWTSecret))
+            {
+                protected.POST("", postHandler.CreatePost)
+                protected.PUT("/:id", postHandler.UpdatePost)
+                protected.DELETE("/:id", postHandler.DeletePost)
+            }
+        }
+
+        tagHandler := handlers.NewTagHandler()
+        tags := v1.Group("/tags")
+        {
+            tags.Use(middleware.AuthRequired(cfg.JWTSecret))
+            tags.POST("/", tagHandler.CreateTag)
+            tags.GET("/", tagHandler.GetTags)
+            tags.DELETE("/:id", tagHandler.DeleteTag)
+        }
+
+        uploadHandler := handlers.NewUploadHandler(cloudinaryService)
+        upload := v1.Group("/upload")
+        upload.Use(middleware.AuthRequired(cfg.JWTSecret))
+        {
+            upload.POST("", uploadHandler.UploadImage)
+            upload.DELETE("", uploadHandler.DeleteImage)
+        }
+    }
+
+    return r
+}
