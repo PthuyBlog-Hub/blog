@@ -1,16 +1,54 @@
-import type { Post, PostListResponse, Tag } from "../types";
+import type {
+  Post,
+  PostListResponse,
+  Tag,
+  AuthResponse,
+  CreatePostInput,
+  UpdatePostInput,
+  UploadResponse,
+} from "../types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api/v1";
 
-export async function getPosts(page = 1, limit = 10, search = ""): Promise<PostListResponse> {
+// Auth
+export async function login(email: string, password: string): Promise<AuthResponse> {
+  const res = await fetch(`${API_URL}/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || "Đăng nhập thất bại");
+  }
+
+  return res.json();
+}
+
+// Posts (Public & Admin)
+export async function getPosts(
+  page = 1,
+  limit = 10,
+  search = "",
+  status = "",
+  token?: string
+): Promise<PostListResponse> {
   const params = new URLSearchParams({
     page: String(page),
     limit: String(limit),
     ...(search && { search }),
+    ...(status && { status }),
   });
+
+  const headers: Record<string, string> = {};
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
 
   const res = await fetch(`${API_URL}/posts?${params.toString()}`, {
     cache: "no-store",
+    headers,
   });
 
   if (!res.ok) {
@@ -20,9 +58,15 @@ export async function getPosts(page = 1, limit = 10, search = ""): Promise<PostL
   return res.json();
 }
 
-export async function getPostBySlug(slug: string): Promise<Post> {
+export async function getPostBySlug(slug: string, token?: string): Promise<Post> {
+  const headers: Record<string, string> = {};
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+
   const res = await fetch(`${API_URL}/posts/${slug}`, {
     cache: "no-store",
+    headers,
   });
 
   if (!res.ok) {
@@ -32,6 +76,61 @@ export async function getPostBySlug(slug: string): Promise<Post> {
   return res.json();
 }
 
+export async function createPost(input: CreatePostInput, token: string): Promise<Post> {
+  const res = await fetch(`${API_URL}/posts`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(input),
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || "Không thể tạo bài viết");
+  }
+
+  return res.json();
+}
+
+export async function updatePost(
+  id: number,
+  input: UpdatePostInput,
+  token: string
+): Promise<Post> {
+  const res = await fetch(`${API_URL}/posts/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(input),
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || "Không thể cập nhật bài viết");
+  }
+
+  return res.json();
+}
+
+export async function deletePost(id: number, token: string): Promise<void> {
+  const res = await fetch(`${API_URL}/posts/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || "Không thể xóa bài viết");
+  }
+}
+
+// Tags
 export async function getTags(): Promise<Tag[]> {
   try {
     const res = await fetch(`${API_URL}/tags`, {
@@ -43,4 +142,58 @@ export async function getTags(): Promise<Tag[]> {
   } catch {
     return [];
   }
+}
+
+export async function createTag(name: string, token: string): Promise<Tag> {
+  const res = await fetch(`${API_URL}/tags/`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ name }),
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || "Không thể tạo tag");
+  }
+
+  return res.json();
+}
+
+export async function deleteTag(id: number, token: string): Promise<void> {
+  const res = await fetch(`${API_URL}/tags/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || "Không thể xóa tag");
+  }
+}
+
+// Upload
+export async function uploadImage(file: File, token: string, folder = "blog"): Promise<UploadResponse> {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("folder", folder);
+
+  const res = await fetch(`${API_URL}/upload`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    body: formData,
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || "Upload ảnh thất bại");
+  }
+
+  return res.json();
 }

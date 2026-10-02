@@ -1,45 +1,55 @@
 package router
 
 import (
-    "net/http"
-    "time"
+	"log"
+	"net/http"
+	"strings"
+	"time"
 
-    "github.com/gin-gonic/gin"
-    "github.com/gin-contrib/cors"
 	"github.com/PthuyBlog-Hub/blog-api/internal/config"
 	"github.com/PthuyBlog-Hub/blog-api/internal/handlers"
-    "github.com/PthuyBlog-Hub/blog-api/internal/middleware"
-    swaggerFiles "github.com/swaggo/files"
-    ginSwagger "github.com/swaggo/gin-swagger"
-    "log"
-    "github.com/PthuyBlog-Hub/blog-api/internal/services"
+	"github.com/PthuyBlog-Hub/blog-api/internal/middleware"
+	"github.com/PthuyBlog-Hub/blog-api/internal/services"
+	"github.com/gin-contrib/cors"
+	"github.com/gin-gonic/gin"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
 func Setup(cfg *config.Config) *gin.Engine {
-    r := gin.Default()
+	r := gin.Default()
 
-    r.Use(cors.New(cors.Config{
-        AllowOrigins:     []string{"http://localhost:3000", "http://127.0.0.1:3000"},
-        AllowMethods:     []string{"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"},
-        AllowHeaders:     []string{"Origin", "Content-Type", "Accept", "Authorization"},
-        ExposeHeaders:    []string{"Content-Length"},
-        AllowCredentials: true,
-        MaxAge:           12 * time.Hour,
-    }))
+	origins := []string{"http://localhost:3000", "http://127.0.0.1:3000"}
+	if cfg.AllowedOrigins != "" {
+		for _, origin := range strings.Split(cfg.AllowedOrigins, ",") {
+			if trimmed := strings.TrimSpace(origin); trimmed != "" {
+				origins = append(origins, trimmed)
+			}
+		}
+	}
 
-    r.GET("/health", func(c *gin.Context) {
-        c.JSON(http.StatusOK, gin.H{
-            "status":  "ok",
-            "message": "Blog API is running 🚀",
-        })
-    })
+	r.Use(cors.New(cors.Config{
+		AllowOrigins:     origins,
+		AllowMethods:     []string{"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"},
+		AllowHeaders:     []string{"Origin", "Content-Type", "Accept", "Authorization"},
+		ExposeHeaders:    []string{"Content-Length"},
+		AllowCredentials: true,
+		MaxAge:           12 * time.Hour,
+	}))
 
-    // Swagger UI (fallback)
-    r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+	r.GET("/health", func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{
+			"status":  "ok",
+			"message": "Blog API is running 🚀",
+		})
+	})
 
-    // Scalar UI (đẹp hơn) — serve HTML inline
-    r.GET("/docs", func(c *gin.Context) {
-        c.Data(http.StatusOK, "text/html; charset=utf-8", []byte(`
+	// Swagger UI (fallback)
+	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+
+	// Scalar UI (đẹp hơn) — serve HTML inline
+	r.GET("/docs", func(c *gin.Context) {
+		c.Data(http.StatusOK, "text/html; charset=utf-8", []byte(`
         <!DOCTYPE html>
         <html>
         <head>
@@ -62,59 +72,58 @@ func Setup(cfg *config.Config) *gin.Engine {
             <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
         </body>
         </html>`))
-    })
+	})
 
-    cloudinaryService, err := services.NewCloudinaryService(cfg)
-    if err != nil {
-        log.Fatal("❌ Không thể khởi tạo Cloudinary:", err)
-    }
+	cloudinaryService, err := services.NewCloudinaryService(cfg)
+	if err != nil {
+		log.Fatal("❌ Không thể khởi tạo Cloudinary:", err)
+	}
 
 	// API v1
-    v1 := r.Group("/api/v1")
-    {
-        authHandler := handlers.NewAuthHandler(cfg)
-        auth := v1.Group("/auth")
-        {
-            auth.POST("/register", authHandler.Register)
-            auth.POST("/login", authHandler.Login)
-        }
+	v1 := r.Group("/api/v1")
+	{
+		authHandler := handlers.NewAuthHandler(cfg)
+		auth := v1.Group("/auth")
+		{
+			auth.POST("/login", authHandler.Login)
+		}
 
-        postHandler := handlers.NewPostHandler()
-        posts := v1.Group("/posts")
-        {
-            posts.GET("", middleware.OptionalAuth(cfg.JWTSecret), postHandler.GetPosts)
-            posts.GET("/", middleware.OptionalAuth(cfg.JWTSecret), postHandler.GetPosts)
-            posts.GET("/:slug", middleware.OptionalAuth(cfg.JWTSecret), postHandler.GetPostbySlug)
-            protected := posts.Group("")
-            protected.Use(middleware.AuthRequired(cfg.JWTSecret))
-            {
-                protected.POST("", postHandler.CreatePost)
-                protected.PUT("/:id", postHandler.UpdatePost)
-                protected.DELETE("/:id", postHandler.DeletePost)
-            }
-        }
+		postHandler := handlers.NewPostHandler()
+		posts := v1.Group("/posts")
+		{
+			posts.GET("", middleware.OptionalAuth(cfg.JWTSecret), postHandler.GetPosts)
+			posts.GET("/", middleware.OptionalAuth(cfg.JWTSecret), postHandler.GetPosts)
+			posts.GET("/:slug", middleware.OptionalAuth(cfg.JWTSecret), postHandler.GetPostbySlug)
+			protected := posts.Group("")
+			protected.Use(middleware.AuthRequired(cfg.JWTSecret))
+			{
+				protected.POST("", postHandler.CreatePost)
+				protected.PUT("/:id", postHandler.UpdatePost)
+				protected.DELETE("/:id", postHandler.DeletePost)
+			}
+		}
 
-        tagHandler := handlers.NewTagHandler()
-        tags := v1.Group("/tags")
-        {
-            tags.GET("", tagHandler.GetTags)
-            tags.GET("/", tagHandler.GetTags)
-            protected := tags.Group("")
-            protected.Use(middleware.AuthRequired(cfg.JWTSecret))
-            {
-                protected.POST("", tagHandler.CreateTag)
-                protected.DELETE("/:id", tagHandler.DeleteTag)
-            }
-        }
+		tagHandler := handlers.NewTagHandler()
+		tags := v1.Group("/tags")
+		{
+			tags.GET("", tagHandler.GetTags)
+			tags.GET("/", tagHandler.GetTags)
+			protected := tags.Group("")
+			protected.Use(middleware.AuthRequired(cfg.JWTSecret))
+			{
+				protected.POST("", tagHandler.CreateTag)
+				protected.DELETE("/:id", tagHandler.DeleteTag)
+			}
+		}
 
-        uploadHandler := handlers.NewUploadHandler(cloudinaryService)
-        upload := v1.Group("/upload")
-        upload.Use(middleware.AuthRequired(cfg.JWTSecret))
-        {
-            upload.POST("", uploadHandler.UploadImage)
-            upload.DELETE("", uploadHandler.DeleteImage)
-        }
-    }
+		uploadHandler := handlers.NewUploadHandler(cloudinaryService)
+		upload := v1.Group("/upload")
+		upload.Use(middleware.AuthRequired(cfg.JWTSecret))
+		{
+			upload.POST("", uploadHandler.UploadImage)
+			upload.DELETE("", uploadHandler.DeleteImage)
+		}
+	}
 
-    return r
+	return r
 }

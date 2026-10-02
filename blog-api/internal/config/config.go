@@ -1,47 +1,74 @@
 package config
 
 import (
-    "fmt"
-    "os"
+	"fmt"
+	"os"
 
-    "github.com/joho/godotenv"
+	"github.com/joho/godotenv"
 )
 
 type Config struct {
-    DBHost     string
-    DBPort     string
-    DBUser     string
-    DBPassword string
-    DBName     string
-    AppPort    string
-    JWTSecret       string
-    JWTExpiredHours string
-    CloudinaryCloudName string
-    CloudinaryAPIKey    string
-    CloudinaryAPISecret string
+	DatabaseURL         string
+	DBHost              string
+	DBPort              string
+	DBUser              string
+	DBPassword          string
+	DBName              string
+	DBSSLMode           string
+	AppPort             string
+	AllowedOrigins      string
+	JWTSecret           string
+	JWTExpiredHours     string
+	CloudinaryCloudName string
+	CloudinaryAPIKey    string
+	CloudinaryAPISecret string
+	AdminName           string
+	AdminEmail          string
+	AdminPassword       string
 }
 
 func Load() *Config {
-    godotenv.Load()
+	godotenv.Load()
 
-    return &Config{
-        DBHost:     	 os.Getenv("DB_HOST"),
-        DBPort:     	 os.Getenv("DB_PORT"),
-        DBUser:     	 os.Getenv("DB_USER"),
-        DBPassword: 	 os.Getenv("DB_PASSWORD"),
-        DBName:     	 os.Getenv("DB_NAME"),
-        AppPort:    	 os.Getenv("APP_PORT"),
-		JWTSecret:       os.Getenv("JWT_SECRET"),
-        JWTExpiredHours: os.Getenv("JWT_EXPIRED_HOURS"),
-        CloudinaryCloudName: os.Getenv("CLOUDINARY_CLOUD_NAME"),
-        CloudinaryAPIKey:    os.Getenv("CLOUDINARY_API_KEY"),
-        CloudinaryAPISecret: string(os.Getenv("CLOUDINARY_API_SECRET")),
-    }
+	return &Config{
+		DatabaseURL:         os.Getenv("DATABASE_URL"),
+		DBHost:              getEnvOrDefault("DB_HOST", "localhost"),
+		DBPort:              getEnvOrDefault("DB_PORT", "5432"),
+		DBUser:              getEnvOrDefault("DB_USER", "postgres"),
+		DBPassword:          os.Getenv("DB_PASSWORD"),
+		DBName:              getEnvOrDefault("DB_NAME", "blog_db"),
+		DBSSLMode:           getEnvOrDefault("DB_SSLMODE", "disable"),
+		AppPort:             getEnvOrDefault("APP_PORT", "8080"),
+		AllowedOrigins:      os.Getenv("ALLOWED_ORIGINS"),
+		JWTSecret:           os.Getenv("JWT_SECRET"),
+		JWTExpiredHours:     getEnvOrDefault("JWT_EXPIRED_HOURS", "24"),
+		CloudinaryCloudName: os.Getenv("CLOUDINARY_CLOUD_NAME"),
+		CloudinaryAPIKey:    os.Getenv("CLOUDINARY_API_KEY"),
+		CloudinaryAPISecret: string(os.Getenv("CLOUDINARY_API_SECRET")),
+		AdminName:           getEnvOrDefault("ADMIN_NAME", "Phan Trọng Huy"),
+		AdminEmail:          getEnvOrDefault("ADMIN_EMAIL", "pthuy200307@gmail.com"),
+		AdminPassword:       getEnvOrDefault("ADMIN_PASSWORD", "admin123456"),
+	}
 }
 
 func (c *Config) DSN() string {
-    return fmt.Sprintf(
-        "host=%s port=%s user=%s password=%s dbname=%s sslmode=disable",
-        c.DBHost, c.DBPort, c.DBUser, c.DBPassword, c.DBName,
-    )
+	if c.DatabaseURL != "" {
+		return c.DatabaseURL
+	}
+	sslMode := c.DBSSLMode
+	if sslMode == "" {
+		sslMode = "disable"
+	}
+	return fmt.Sprintf(
+		"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s",
+		c.DBHost, c.DBPort, c.DBUser, c.DBPassword, c.DBName, sslMode,
+	)
+}
+
+func getEnvOrDefault(key, fallback string) string {
+	val := os.Getenv(key)
+	if val == "" {
+		return fallback
+	}
+	return val
 }
