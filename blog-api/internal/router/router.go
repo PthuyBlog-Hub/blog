@@ -2,8 +2,10 @@ package router
 
 import (
     "net/http"
+    "time"
 
     "github.com/gin-gonic/gin"
+    "github.com/gin-contrib/cors"
 	"github.com/PthuyBlog-Hub/blog-api/internal/config"
 	"github.com/PthuyBlog-Hub/blog-api/internal/handlers"
     "github.com/PthuyBlog-Hub/blog-api/internal/middleware"
@@ -15,6 +17,15 @@ import (
 
 func Setup(cfg *config.Config) *gin.Engine {
     r := gin.Default()
+
+    r.Use(cors.New(cors.Config{
+        AllowOrigins:     []string{"http://localhost:3000", "http://127.0.0.1:3000"},
+        AllowMethods:     []string{"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"},
+        AllowHeaders:     []string{"Origin", "Content-Type", "Accept", "Authorization"},
+        ExposeHeaders:    []string{"Content-Length"},
+        AllowCredentials: true,
+        MaxAge:           12 * time.Hour,
+    }))
 
     r.GET("/health", func(c *gin.Context) {
         c.JSON(http.StatusOK, gin.H{
@@ -71,6 +82,7 @@ func Setup(cfg *config.Config) *gin.Engine {
         postHandler := handlers.NewPostHandler()
         posts := v1.Group("/posts")
         {
+            posts.GET("", middleware.OptionalAuth(cfg.JWTSecret), postHandler.GetPosts)
             posts.GET("/", middleware.OptionalAuth(cfg.JWTSecret), postHandler.GetPosts)
             posts.GET("/:slug", middleware.OptionalAuth(cfg.JWTSecret), postHandler.GetPostbySlug)
             protected := posts.Group("")
@@ -85,10 +97,14 @@ func Setup(cfg *config.Config) *gin.Engine {
         tagHandler := handlers.NewTagHandler()
         tags := v1.Group("/tags")
         {
-            tags.Use(middleware.AuthRequired(cfg.JWTSecret))
-            tags.POST("/", tagHandler.CreateTag)
+            tags.GET("", tagHandler.GetTags)
             tags.GET("/", tagHandler.GetTags)
-            tags.DELETE("/:id", tagHandler.DeleteTag)
+            protected := tags.Group("")
+            protected.Use(middleware.AuthRequired(cfg.JWTSecret))
+            {
+                protected.POST("", tagHandler.CreateTag)
+                protected.DELETE("/:id", tagHandler.DeleteTag)
+            }
         }
 
         uploadHandler := handlers.NewUploadHandler(cloudinaryService)
