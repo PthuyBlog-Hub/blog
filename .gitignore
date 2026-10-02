@@ -16,8 +16,12 @@ node_modules/
 dist/
 out/
 build/
+*.tsbuildinfo
 npm-debug.log*
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Stashed Phase 3 backup
+.phase3_backup/
