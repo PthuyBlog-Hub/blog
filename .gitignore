@@ -25,3 +25,6 @@ Thumbs.db
 
 # Stashed Phase 3 backup
 .phase3_backup/
+
+# Stashed Phase 4 backup
+.phase4_backup/

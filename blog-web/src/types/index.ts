@@ -31,3 +31,30 @@ export interface PostListResponse {
   total: number;
   total_pages: number;
 }
+
+export interface AuthResponse {
+  token: string;
+  user: User;
+}
+
+export interface CreatePostInput {
+  title: string;
+  content: string;
+  thumbnail?: string;
+  status: "draft" | "published";
+  tag_ids: number[];
+}
+
+export interface UpdatePostInput {
+  title?: string;
+  content?: string;
+  thumbnail?: string;
+  status?: "draft" | "published";
+  tag_ids?: number[];
+}
+
+export interface UploadResponse {
+  url: string;
+  public_id: string;
+  message: string;
+}

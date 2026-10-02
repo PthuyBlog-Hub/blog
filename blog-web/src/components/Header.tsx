@@ -1,11 +1,18 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { getAuthToken } from "@/lib/auth";
 
 export default function Header() {
   const pathname = usePathname();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  // Check login status on route change or mount
+  useEffect(() => {
+    setIsLoggedIn(!!getAuthToken());
+  }, [pathname]);
 
   // Reset scroll position to top whenever route changes
   useEffect(() => {
@@ -93,11 +100,12 @@ export default function Header() {
           >
             Giới thiệu
           </Link>
+
           <a
             href="https://github.com/PthuyBlog-Hub"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-2 p-2 rounded-lg text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors"
+            className="p-2 rounded-lg text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors"
             aria-label="GitHub Profile"
           >
             <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -108,6 +116,25 @@ export default function Header() {
               />
             </svg>
           </a>
+
+          {/* Login / Admin Action Button */}
+          {isLoggedIn ? (
+            <Link
+              href="/admin/posts"
+              className="ml-1 sm:ml-2 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200/80 font-semibold text-xs flex items-center gap-1.5 transition-colors"
+            >
+              <span>⚡</span>
+              <span className="hidden sm:inline">Quản trị</span> CMS
+            </Link>
+          ) : (
+            <Link
+              href="/login"
+              className="ml-1 sm:ml-2 px-3 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-xs flex items-center gap-1.5 transition-all shadow-sm"
+            >
+              <span>🔐</span>
+              <span>Đăng nhập</span>
+            </Link>
+          )}
         </nav>
       </div>
     </header>
