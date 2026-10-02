@@ -1,3 +1,4 @@
+export const runtime = "edge";
 import { NextResponse } from "next/server";
 import { getPosts } from "@/lib/api";
 import type { Post } from "@/types";
