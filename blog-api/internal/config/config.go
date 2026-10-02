@@ -30,6 +30,11 @@ type Config struct {
 func Load() *Config {
 	godotenv.Load()
 
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = getEnvOrDefault("APP_PORT", "8080")
+	}
+
 	return &Config{
 		DatabaseURL:         os.Getenv("DATABASE_URL"),
 		DBHost:              getEnvOrDefault("DB_HOST", "localhost"),
@@ -38,7 +43,7 @@ func Load() *Config {
 		DBPassword:          os.Getenv("DB_PASSWORD"),
 		DBName:              getEnvOrDefault("DB_NAME", "blog_db"),
 		DBSSLMode:           getEnvOrDefault("DB_SSLMODE", "disable"),
-		AppPort:             getEnvOrDefault("APP_PORT", "8080"),
+		AppPort:             port,
 		AllowedOrigins:      os.Getenv("ALLOWED_ORIGINS"),
 		JWTSecret:           os.Getenv("JWT_SECRET"),
 		JWTExpiredHours:     getEnvOrDefault("JWT_EXPIRED_HOURS", "24"),
