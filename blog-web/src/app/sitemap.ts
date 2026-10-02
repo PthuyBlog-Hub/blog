@@ -1,3 +1,4 @@
+export const runtime = "edge";
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/api";
 
