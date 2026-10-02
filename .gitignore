@@ -6,6 +6,8 @@
 # Go
 blog-api/tmp/
 blog-api/bin/
+blog-api/.gocache/
+.gocache/
 *.exe
 
 # Node & Next.js
@@ -14,8 +16,14 @@ node_modules/
 dist/
 out/
 build/
+*.tsbuildinfo
 npm-debug.log*
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Stashed Phase 3 backup
+.phase3_backup/
+
+replace-secrets.txt

@@ -1,0 +1,8 @@
+.git
+.gitignore
+.gocache
+.vscode
+tmp
+bin
+*.exe
+.env

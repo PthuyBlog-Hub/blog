@@ -155,7 +155,7 @@ func (h *PostHandler) GetPostbySlug(c *gin.Context) {
 	}
 
 	var post models.Post
-	if err := query.First(&post, slug).Error; err != nil {
+	if err := query.First(&post).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Post not found"})
 		return
 	}
@@ -250,7 +250,7 @@ func (h *PostHandler) DeletePost(c *gin.Context){
 	}
 
 	database.DB.Delete(&post)
-	c.JSON(http.StatusNoContent, gin.H{"messsage": "Post deleted successfully"})
+	c.Status(http.StatusNoContent)
 }
 
 // Helper: convert model → DTO

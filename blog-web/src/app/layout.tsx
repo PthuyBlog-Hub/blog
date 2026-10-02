@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
+import PublicShell from "@/components/PublicShell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Blog",
-  description: "Personal Blog built with Next.js and Go",
+  title: "Phan Trọng Huy | Backend Developer Blog",
+  description: "Blog cá nhân chia sẻ về Golang, PostgreSQL, Docker, Kiến trúc phần mềm và Web Development.",
+  authors: [{ name: "Phan Trọng Huy", url: "https://github.com/PthuyBlog-Hub" }],
+  keywords: ["Golang", "Next.js", "Docker", "PostgreSQL", "Backend Developer", "Phan Trọng Huy"],
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
@@ -13,13 +21,8 @@ export default function RootLayout({
 }) {
   return (
     <html lang="vi">
-      <body className="min-h-screen antialiased">
-        <header className="border-b bg-white">
-          <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
-            <a href="/" className="text-xl font-bold">Blog</a>
-          </div>
-        </header>
-        <main className="max-w-4xl mx-auto px-4 py-8">{children}</main>
+      <body className="min-h-screen flex flex-col bg-neutral-50 text-neutral-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+        <PublicShell>{children}</PublicShell>
       </body>
     </html>
   );
