@@ -9,7 +9,7 @@ export async function getPosts(page = 1, limit = 10, search = ""): Promise<PostL
     ...(search && { search }),
   });
 
-  const res = await fetch(`${API_URL}/posts/?${params.toString()}`, {
+  const res = await fetch(`${API_URL}/posts?${params.toString()}`, {
     cache: "no-store",
   });
 
