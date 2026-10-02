@@ -11,7 +11,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const handleLogout = () => {
     clearAuthToken();
-    router.push("/login");
+    router.push("/");
     router.refresh();
   };
 

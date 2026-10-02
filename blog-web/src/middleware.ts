@@ -7,6 +7,12 @@ export function middleware(request: NextRequest) {
   const isAuthPage = pathname.startsWith("/login");
   const isAdminPage = pathname.startsWith("/admin");
 
+  if (pathname === "/logout") {
+    const response = NextResponse.redirect(new URL("/", request.url));
+    response.cookies.delete("admin_token");
+    return response;
+  }
+
   if (isAdminPage && !token) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("from", pathname);
@@ -21,5 +27,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/login"],
+  matcher: ["/admin/:path*", "/login", "/logout"],
 };

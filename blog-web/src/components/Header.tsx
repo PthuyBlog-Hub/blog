@@ -57,6 +57,7 @@ export default function Header() {
         {/* Brand Logo */}
         <Link
           href="/"
+          prefetch={false}
           onClick={handleNavHome}
           className="flex items-center gap-2.5 group cursor-pointer"
           aria-label="Về đầu trang chủ"
@@ -73,6 +74,7 @@ export default function Header() {
         <nav className="flex items-center gap-1 sm:gap-2 text-sm font-medium">
           <Link
             href="/"
+            prefetch={false}
             onClick={handleNavHome}
             className={`px-3 py-1.5 rounded-lg transition-colors ${
               pathname === "/"
@@ -84,6 +86,7 @@ export default function Header() {
           </Link>
           <Link
             href="/#posts"
+            prefetch={false}
             onClick={handleNavPosts}
             className="px-3 py-1.5 rounded-lg text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 transition-colors"
           >
@@ -91,6 +94,7 @@ export default function Header() {
           </Link>
           <Link
             href="/about"
+            prefetch={false}
             onClick={handleNavAbout}
             className={`px-3 py-1.5 rounded-lg transition-colors ${
               pathname === "/about"
@@ -121,6 +125,7 @@ export default function Header() {
           {isLoggedIn ? (
             <Link
               href="/admin/posts"
+              prefetch={false}
               className="ml-1 sm:ml-2 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200/80 font-semibold text-xs flex items-center gap-1.5 transition-colors"
             >
               <span>⚡</span>
@@ -129,6 +134,7 @@ export default function Header() {
           ) : (
             <Link
               href="/login"
+              prefetch={false}
               className="ml-1 sm:ml-2 px-3 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-xs flex items-center gap-1.5 transition-all shadow-sm"
             >
               <span>🔐</span>

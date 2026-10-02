@@ -30,23 +30,6 @@ export default function PublicShell({ children }: { children: React.ReactNode })
           <div className="flex items-center gap-4">
             <Link href="/" className="hover:text-neutral-900 transition-colors">Trang chủ</Link>
             <Link href="/about" className="hover:text-neutral-900 transition-colors">Về tôi</Link>
-            <Link href="/login" className="hover:text-neutral-900 transition-colors">Quản trị</Link>
-            <a
-              href="http://localhost:8080/docs"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-900 transition-colors"
-            >
-              API Docs (Scalar)
-            </a>
-            <a
-              href="https://github.com/PthuyBlog-Hub/blog"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-900 transition-colors"
-            >
-              GitHub Repo
-            </a>
           </div>
         </div>
       </footer>

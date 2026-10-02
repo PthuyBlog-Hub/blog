@@ -1,4 +1,3 @@
-export const runtime = "edge";
 import { getPosts, getTags } from "@/lib/api";
 import Link from "next/link";
 import type { Post, Tag } from "@/types";

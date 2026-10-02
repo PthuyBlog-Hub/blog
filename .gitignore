@@ -25,3 +25,5 @@ Thumbs.db
 
 # Stashed Phase 3 backup
 .phase3_backup/
+
+replace-secrets.txt

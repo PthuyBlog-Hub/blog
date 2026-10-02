@@ -17,9 +17,9 @@ services:
       - key: JWT_EXPIRED_HOURS
         value: "72"
       - key: CLOUDINARY_CLOUD_NAME
-        value: "your_cloud_name"
+        sync: false
       - key: CLOUDINARY_API_KEY
-        value: "your_api_key"
+        sync: false
       - key: CLOUDINARY_API_SECRET
         sync: false
       - key: ADMIN_NAME

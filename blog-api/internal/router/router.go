@@ -29,7 +29,20 @@ func Setup(cfg *config.Config) *gin.Engine {
 	}
 
 	r.Use(cors.New(cors.Config{
-		AllowOrigins:     origins,
+		AllowOriginFunc: func(origin string) bool {
+			for _, allowed := range origins {
+				if allowed == "*" || allowed == origin {
+					return true
+				}
+				if strings.Contains(allowed, "*") {
+					parts := strings.Split(allowed, "*")
+					if len(parts) == 2 && strings.HasPrefix(origin, parts[0]) && strings.HasSuffix(origin, parts[1]) {
+						return true
+					}
+				}
+			}
+			return false
+		},
 		AllowMethods:     []string{"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"},
 		AllowHeaders:     []string{"Origin", "Content-Type", "Accept", "Authorization"},
 		ExposeHeaders:    []string{"Content-Length"},
