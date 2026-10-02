@@ -6,6 +6,8 @@
 # Go
 blog-api/tmp/
 blog-api/bin/
+blog-api/.gocache/
+.gocache/
 *.exe
 
 # Node & Next.js
