@@ -134,7 +134,7 @@ export default async function PostDetailPage({ params }: PageProps) {
               {post.author?.name || "Phan Trọng Huy"}
             </h3>
             <p className="text-xs text-neutral-500">
-              Backend Developer • Chuyên môn về Golang, PostgreSQL và Cloud Architecture.
+              Backend Developer • Chuyên môn về C# / .NET, Golang, PostgreSQL và Kiến trúc hệ thống doanh nghiệp.
             </p>
             <div className="pt-2">
               <Link

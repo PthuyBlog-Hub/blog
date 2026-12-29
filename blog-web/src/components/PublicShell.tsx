@@ -27,9 +27,28 @@ export default function PublicShell({ children }: { children: React.ReactNode })
             <p className="font-medium text-neutral-700">© 2026 Phan Trọng Huy. All rights reserved.</p>
             <p className="mt-0.5">Xây dựng với Go (Gin) API & Next.js 16 (App Router).</p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <Link href="/" className="hover:text-neutral-900 transition-colors">Trang chủ</Link>
             <Link href="/about" className="hover:text-neutral-900 transition-colors">Về tôi</Link>
+            <a
+              href="https://github.com/PTHuy03"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-neutral-900 transition-colors"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/tronghuy0307/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-neutral-900 transition-colors"
+            >
+              LinkedIn
+            </a>
+            <Link href="/login" prefetch={false} className="text-neutral-400 hover:text-neutral-700 transition-colors">
+              Admin
+            </Link>
           </div>
         </div>
       </footer>

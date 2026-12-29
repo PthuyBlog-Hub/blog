@@ -106,7 +106,7 @@ export default function Header() {
           </Link>
 
           <a
-            href="https://github.com/PthuyBlog-Hub"
+            href="https://github.com/PTHuy03"
             target="_blank"
             rel="noopener noreferrer"
             className="p-2 rounded-lg text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors"
@@ -121,8 +121,8 @@ export default function Header() {
             </svg>
           </a>
 
-          {/* Login / Admin Action Button */}
-          {isLoggedIn ? (
+          {/* Admin Action Button (only visible when already authenticated) */}
+          {isLoggedIn && (
             <Link
               href="/admin/posts"
               prefetch={false}
@@ -130,15 +130,6 @@ export default function Header() {
             >
               <span>⚡</span>
               <span className="hidden sm:inline">Quản trị</span> CMS
-            </Link>
-          ) : (
-            <Link
-              href="/login"
-              prefetch={false}
-              className="ml-1 sm:ml-2 px-3 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-xs flex items-center gap-1.5 transition-all shadow-sm"
-            >
-              <span>🔐</span>
-              <span>Đăng nhập</span>
             </Link>
           )}
         </nav>

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://pthuy.dev";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://blog-web-esy.pages.dev";
 
 export default function robots(): MetadataRoute.Robots {
   return {

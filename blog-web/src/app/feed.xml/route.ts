@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { getPosts } from "@/lib/api";
 import type { Post } from "@/types";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://pthuy.dev";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://blog-web-esy.pages.dev";
 
 function escapeXml(unsafe: string): string {
   return unsafe

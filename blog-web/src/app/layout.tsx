@@ -4,9 +4,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Phan Trọng Huy | Backend Developer Blog",
-  description: "Blog cá nhân chia sẻ về Golang, PostgreSQL, Docker, Kiến trúc phần mềm và Web Development.",
-  authors: [{ name: "Phan Trọng Huy", url: "https://github.com/PthuyBlog-Hub" }],
-  keywords: ["Golang", "Next.js", "Docker", "PostgreSQL", "Backend Developer", "Phan Trọng Huy"],
+  description: "Blog cá nhân chia sẻ về C# / .NET, ASP.NET Core, Golang, PostgreSQL, Docker và Kiến trúc hệ thống doanh nghiệp.",
+  authors: [{ name: "Phan Trọng Huy", url: "https://github.com/PTHuy03" }],
+  keywords: [".NET", "C#", "ASP.NET Core", "Golang", "PostgreSQL", "Docker", "Next.js", "Backend Developer", "Phan Trọng Huy"],
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
