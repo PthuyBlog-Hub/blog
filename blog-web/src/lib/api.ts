@@ -76,6 +76,10 @@ export async function getPostBySlug(slug: string, token?: string): Promise<Post>
   return res.json();
 }
 
+export async function getPostById(id: string | number, token?: string): Promise<Post> {
+  return getPostBySlug(String(id), token);
+}
+
 export async function createPost(input: CreatePostInput, token: string): Promise<Post> {
   const res = await fetch(`${API_URL}/posts`, {
     method: "POST",

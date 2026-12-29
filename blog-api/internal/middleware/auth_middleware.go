@@ -6,13 +6,11 @@ import (
 
     "github.com/gin-gonic/gin"
     "github.com/PthuyBlog-Hub/blog-api/internal/utils"
-    "log"
 )
 
 func AuthRequired(secret string) gin.HandlerFunc {
     return func(c *gin.Context) {
         authHeader := c.GetHeader("Authorization")
-        log.Println("Authorization Header:", authHeader)
         if authHeader == "" {
             c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "Thiếu token xác thực"})
             return

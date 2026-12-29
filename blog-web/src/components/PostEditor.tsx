@@ -113,7 +113,7 @@ export default function PostEditor({ initialPost }: PostEditorProps) {
           {
             title: title.trim(),
             content: content.trim(),
-            thumbnail: thumbnail.trim() || undefined,
+            thumbnail: thumbnail.trim(),
             status,
             tag_ids: selectedTagIds,
           },
