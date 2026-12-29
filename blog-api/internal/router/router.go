@@ -22,7 +22,7 @@ func Setup(cfg *config.Config) *gin.Engine {
 	origins := []string{"http://localhost:3000", "http://127.0.0.1:3000"}
 	if cfg.AllowedOrigins != "" {
 		for _, origin := range strings.Split(cfg.AllowedOrigins, ",") {
-			if trimmed := strings.TrimSpace(origin); trimmed != "" {
+			if trimmed := strings.TrimRight(strings.TrimSpace(origin), "/"); trimmed != "" {
 				origins = append(origins, trimmed)
 			}
 		}
@@ -111,6 +111,7 @@ func Setup(cfg *config.Config) *gin.Engine {
 			protected.Use(middleware.AuthRequired(cfg.JWTSecret))
 			{
 				protected.POST("", postHandler.CreatePost)
+				protected.POST("/", postHandler.CreatePost)
 				protected.PUT("/:id", postHandler.UpdatePost)
 				protected.DELETE("/:id", postHandler.DeletePost)
 			}
@@ -125,6 +126,7 @@ func Setup(cfg *config.Config) *gin.Engine {
 			protected.Use(middleware.AuthRequired(cfg.JWTSecret))
 			{
 				protected.POST("", tagHandler.CreateTag)
+				protected.POST("/", tagHandler.CreateTag)
 				protected.DELETE("/:id", tagHandler.DeleteTag)
 			}
 		}
@@ -134,7 +136,9 @@ func Setup(cfg *config.Config) *gin.Engine {
 		upload.Use(middleware.AuthRequired(cfg.JWTSecret))
 		{
 			upload.POST("", uploadHandler.UploadImage)
+			upload.POST("/", uploadHandler.UploadImage)
 			upload.DELETE("", uploadHandler.DeleteImage)
+			upload.DELETE("/", uploadHandler.DeleteImage)
 		}
 	}
 
