@@ -38,13 +38,7 @@ func (h *PostHandler) CreatePost(c *gin.Context) {
 
 	userID := c.GetUint("userID")
 
-	baseSlug := utils.GenerateSlug(req.Title)
-	slug := baseSlug
-	var count int64
-	database.DB.Model(&models.Post{}).Where("slug = ?", slug).Count(&count)
-	if count > 0 {
-		slug = baseSlug + "-" + strconv.FormatInt(count+1, 10)
-	}
+	slug := generateUniqueSlug(req.Title, 0)
 
 	post := models.Post{
 		Title:     req.Title,
@@ -118,6 +112,7 @@ func (h *PostHandler) GetPosts(c *gin.Context) {
 
 	var posts []models.Post
 	query.Preload("Author").Preload("Tags").
+		Order("created_at DESC").
 		Limit(limit).
 		Offset(offset).
 		Find(&posts)
@@ -146,8 +141,14 @@ func (h *PostHandler) GetPosts(c *gin.Context) {
 // @Failure      404 {object} map[string]string
 // @Router       /posts/{id} [get]
 func (h *PostHandler) GetPostbySlug(c *gin.Context) {
-	slug := c.Param("slug")
-	query := database.DB.Preload("Author").Preload("Tags").Where("slug = ?", slug)
+	param := c.Param("slug")
+	query := database.DB.Preload("Author").Preload("Tags")
+
+	if id, err := strconv.ParseUint(param, 10, 64); err == nil {
+		query = query.Where("id = ? OR slug = ?", id, param)
+	} else {
+		query = query.Where("slug = ?", param)
+	}
 
 	_, isAuth := c.Get("userID")
 	if !isAuth {
@@ -175,7 +176,11 @@ func (h *PostHandler) GetPostbySlug(c *gin.Context) {
 // @Failure      404 {object} map[string]string
 // @Router       /posts/{id} [put]
 func (h *PostHandler) UpdatePost(c *gin.Context) {
-	id, _ := strconv.Atoi(c.Param("id"))
+	id, err := strconv.ParseUint(c.Param("id"), 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid post ID"})
+		return
+	}
 	userID := c.GetUint("userID")
 
 	var post models.Post
@@ -194,16 +199,16 @@ func (h *PostHandler) UpdatePost(c *gin.Context) {
 		return
 	}
 
-	if req.Title != "" {
+	if req.Title != "" && req.Title != post.Title {
 		post.Title = req.Title
-		post.Slug = utils.GenerateSlug(req.Title)
+		post.Slug = generateUniqueSlug(req.Title, post.ID)
 	}
 
 	if req.Content != "" {
 		post.Content = req.Content
 	}
-	if req.Thumbnail != "" {
-		post.Thumbnail = req.Thumbnail
+	if req.Thumbnail != nil {
+		post.Thumbnail = *req.Thumbnail
 	}
 	if req.Status != "" {
 		if req.Status == models.StatusPublished && post.PublishedAt == nil {
@@ -213,13 +218,21 @@ func (h *PostHandler) UpdatePost(c *gin.Context) {
 		post.Status = req.Status
 	}
 
-	if len(req.TagIDs) > 0 {
-		var tags []models.Tag
-		database.DB.Where("id IN ?", req.TagIDs).Find(&tags)
-		database.DB.Model(&post).Association("Tags").Replace(&tags)
+	if err := database.DB.Save(&post).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Cannot update post"})
+		return
 	}
 
-	database.DB.Save(&post)
+	if req.TagIDs != nil {
+		if len(*req.TagIDs) == 0 {
+			database.DB.Model(&post).Association("Tags").Clear()
+		} else {
+			var tags []models.Tag
+			database.DB.Where("id IN ?", *req.TagIDs).Find(&tags)
+			database.DB.Model(&post).Association("Tags").Replace(&tags)
+		}
+	}
+
 	database.DB.Preload("Author").Preload("Tags").First(&post, post.ID)
 	c.JSON(http.StatusOK, toPostResponse(post))
 }
@@ -234,8 +247,12 @@ func (h *PostHandler) UpdatePost(c *gin.Context) {
 // @Failure      401 {object} map[string]string
 // @Failure      404 {object} map[string]string
 // @Router       /posts/{id} [delete]
-func (h *PostHandler) DeletePost(c *gin.Context){
-	id, _ := strconv.Atoi(c.Param("id"))
+func (h *PostHandler) DeletePost(c *gin.Context) {
+	id, err := strconv.ParseUint(c.Param("id"), 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid post ID"})
+		return
+	}
 	userID := c.GetUint("userID")
 
 	var post models.Post
@@ -249,8 +266,29 @@ func (h *PostHandler) DeletePost(c *gin.Context){
 		return
 	}
 
-	database.DB.Delete(&post)
+	if err := database.DB.Delete(&post).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Cannot delete post"})
+		return
+	}
 	c.Status(http.StatusNoContent)
+}
+
+func generateUniqueSlug(title string, excludeID uint) string {
+	baseSlug := utils.GenerateSlug(title)
+	slug := baseSlug
+
+	for suffix := 2; ; suffix++ {
+		var count int64
+		q := database.DB.Unscoped().Model(&models.Post{}).Where("slug = ?", slug)
+		if excludeID > 0 {
+			q = q.Where("id <> ?", excludeID)
+		}
+		q.Count(&count)
+		if count == 0 {
+			return slug
+		}
+		slug = baseSlug + "-" + strconv.Itoa(suffix)
+	}
 }
 
 // Helper: convert model → DTO

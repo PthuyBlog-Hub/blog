@@ -2,6 +2,8 @@ package handlers
 
 import (
     "net/http"
+    "strconv"
+    "strings"
 
     "github.com/gin-gonic/gin"
     "github.com/PthuyBlog-Hub/blog-api/internal/database"
@@ -34,16 +36,17 @@ func (h *TagHandler) CreateTag(c *gin.Context) {
         return
     }
 
-    slug := utils.GenerateSlug(req.Name)
+    name := strings.TrimSpace(req.Name)
+    slug := utils.GenerateSlug(name)
 
     var existing models.Tag
-    if err := database.DB.Where("slug = ?", slug).First(&existing).Error; err == nil {
+    if err := database.DB.Where("slug = ? OR LOWER(name) = LOWER(?)", slug, name).First(&existing).Error; err == nil {
         c.JSON(http.StatusConflict, gin.H{"error": "Tag đã tồn tại"})
         return
     }
 
     tag := models.Tag{
-        Name: req.Name,
+        Name: name,
         Slug: slug,
     }
 
@@ -87,7 +90,11 @@ func (h *TagHandler) GetTags(c *gin.Context) {
 // @Failure      404 {object} map[string]string
 // @Router       /tags/{id} [delete]
 func (h *TagHandler) DeleteTag(c *gin.Context) {
-    id := c.Param("id")
+    id, err := strconv.ParseUint(c.Param("id"), 10, 64)
+    if err != nil {
+        c.JSON(http.StatusBadRequest, gin.H{"error": "ID tag không hợp lệ"})
+        return
+    }
 
     var tag models.Tag
     if err := database.DB.First(&tag, id).Error; err != nil {
@@ -97,7 +104,10 @@ func (h *TagHandler) DeleteTag(c *gin.Context) {
 
     // Xóa quan hệ post_tags trước
     database.DB.Model(&tag).Association("Posts").Clear()
-    database.DB.Delete(&tag)
+    if err := database.DB.Delete(&tag).Error; err != nil {
+        c.JSON(http.StatusInternalServerError, gin.H{"error": "Không thể xóa tag"})
+        return
+    }
 
     c.JSON(http.StatusOK, gin.H{"message": "Xóa tag thành công"})
 }

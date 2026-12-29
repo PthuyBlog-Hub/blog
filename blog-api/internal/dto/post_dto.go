@@ -14,11 +14,11 @@ type CreatePostRequest struct {
 }
 
 type UpdatePostRequest struct {
-	Title     string    `json:"title" binding:"omitempty,min=3"`
-	Content   string    `json:"content"`
-	Thumbnail string    `json:"thumbnail"`
+	Title     string            `json:"title" binding:"omitempty,min=3"`
+	Content   string            `json:"content"`
+	Thumbnail *string           `json:"thumbnail"`
 	Status    models.PostStatus `json:"status" binding:"omitempty,oneof=draft published"`
-	TagIDs    []uint    `json:"tag_ids"`
+	TagIDs    *[]uint           `json:"tag_ids"`
 }
 
 type PostResponse struct {
