@@ -5,7 +5,7 @@ export const runtime = "edge";
 
 import React, { useEffect, useState, use } from "react";
 import PostEditor from "@/components/PostEditor";
-import { getPostBySlug } from "@/lib/api";
+import { getPostById } from "@/lib/api";
 import { getAuthToken } from "@/lib/auth";
 import type { Post } from "@/types";
 
@@ -21,7 +21,7 @@ export default function EditPostPage({ params }: EditPostPageProps) {
 
   useEffect(() => {
     const token = getAuthToken();
-    getPostBySlug(id, token || undefined)
+    getPostById(id, token || undefined)
       .then((data) => setPost(data))
       .catch((err) => setError(err.message || "Không tìm thấy bài viết"))
       .finally(() => setLoading(false));
