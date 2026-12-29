@@ -145,7 +145,7 @@ export async function getTags(): Promise<Tag[]> {
 }
 
 export async function createTag(name: string, token: string): Promise<Tag> {
-  const res = await fetch(`${API_URL}/tags/`, {
+  const res = await fetch(`${API_URL}/tags`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
