@@ -85,6 +85,14 @@ blog/
 | `DELETE` | `/api/v1/tags/:id` | Bearer JWT | Delete tag |
 | `POST` | `/api/v1/upload` | Bearer JWT | Upload image to Cloudinary (`multipart/form-data`) |
 | `DELETE` | `/api/v1/upload` | Bearer JWT | Delete image from Cloudinary by `public_id` |
+| `GET` | `/api/v1/resume/active` | Public | Fetch metadata for the single currently public CV |
+| `GET` | `/api/v1/resume/active/file` | Public | Download the public CV PDF (`?inline=1` for browser preview) |
+| `GET` | `/api/v1/resumes` | Bearer JWT | List all uploaded CV versions (Admin) |
+| `POST` | `/api/v1/resumes` | Bearer JWT | Upload a PDF CV version (`multipart/form-data`, max 5MB) |
+| `GET` | `/api/v1/resumes/:id/file` | Bearer JWT | Admin download/preview any CV version |
+| `PATCH` | `/api/v1/resumes/:id` | Bearer JWT | Rename CV title (and optional filename) |
+| `PATCH` | `/api/v1/resumes/:id/public` | Bearer JWT | Toggle public visibility (at most 1 CV public at a time) |
+| `DELETE` | `/api/v1/resumes/:id` | Bearer JWT | Delete a CV version |
 
 ---
 
