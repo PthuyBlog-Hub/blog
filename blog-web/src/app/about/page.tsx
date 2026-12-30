@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ResumeActionButton from "@/components/ResumeActionButton";
 
 export const metadata: Metadata = {
   title: "Giới thiệu bản thân | Phan Trọng Huy - Backend Developer",
@@ -193,22 +194,13 @@ const PROJECTS = [
     tech: ["Next.js", "Express.js", "MongoDB", "RESTful API"],
     link: "https://github.com/PTHuy03/WebDocTruyen-NextJS-ExpressJS",
   },
-  {
-    title: "Lucky House - Quản lý Phòng trọ & Thuê nhà",
-    role: "Dự án cá nhân",
-    period: "04/2025 - Hiện tại",
-    description:
-      "Hệ thống web hỗ trợ người dùng tìm kiếm và thuê nhà trọ nhanh chóng, tích hợp tính năng đặt phòng trực tuyến và thanh toán hoá đơn tiện lợi cho cả khách thuê và chủ nhà.",
-    tech: ["ASP.NET", "C#", "MongoDB", "Bootstrap", "HTML/CSS"],
-    link: "https://github.com/PTHuy03/ApartmentManagement",
-  },
 ];
 
 export default function AboutPage() {
   return (
     <div className="max-w-3xl mx-auto space-y-12">
       {/* Profile Header */}
-      <section className="flex flex-col sm:flex-row items-center sm:items-start gap-6 p-6 sm:p-8 bg-white rounded-2xl border border-neutral-200/80 shadow-sm">
+      <section className="flex flex-col sm:flex-row items-center sm:items-start gap-6 p-6 sm:p-8 bg-white rounded-2xl border border-neutral-300 shadow-sm">
         <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border-2 border-neutral-200/80 shadow-md shrink-0 bg-neutral-100 ring-2 ring-blue-500/10">
           <img
             src="/avatar.jpg"
@@ -281,6 +273,7 @@ export default function AboutPage() {
                 github.com/PTHuy03
               </a>
             </span>
+            <ResumeActionButton variant="about-inline" />
           </div>
         </div>
       </section>
@@ -291,7 +284,7 @@ export default function AboutPage() {
           <span className="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
           Định hướng & Năng lực Kỹ thuật Backend
         </h2>
-        <div className="p-5 sm:p-6 bg-white rounded-2xl border border-neutral-200/80 space-y-4 shadow-sm">
+        <div className="p-5 sm:p-6 bg-white rounded-2xl border border-neutral-300 space-y-4 shadow-sm">
           <p className="text-sm text-neutral-600 leading-relaxed">
             Tập trung chuyên sâu vào{" "}
             <strong>thiết kế kiến trúc hệ thống bền vững</strong>,{" "}
@@ -306,7 +299,7 @@ export default function AboutPage() {
             {CORE_PILLARS.map((pillar, pIdx) => (
               <div
                 key={pIdx}
-                className="p-4 rounded-xl bg-neutral-50/80 border border-neutral-200/60 flex flex-col justify-between space-y-2 hover:border-blue-200 transition-colors"
+                className="p-4 rounded-xl bg-neutral-50/80 border border-neutral-300/80 flex flex-col justify-between space-y-2 hover:border-blue-200 transition-colors"
               >
                 <div className="space-y-1.5">
                   <div className="text-xl">{pillar.icon}</div>
@@ -333,7 +326,7 @@ export default function AboutPage() {
           {EXPERIENCES.map((exp, idx) => (
             <div
               key={idx}
-              className="p-6 bg-white rounded-2xl border border-neutral-200/80 space-y-4 hover:border-neutral-300 transition-colors shadow-sm"
+              className="p-6 bg-white rounded-2xl border border-neutral-300 space-y-4 hover:border-neutral-400 transition-colors shadow-sm"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 border-b border-neutral-100 pb-3">
                 <div>
@@ -404,7 +397,7 @@ export default function AboutPage() {
           <span className="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
           Học vấn (Education)
         </h2>
-        <div className="p-6 bg-white rounded-2xl border border-neutral-200/80 space-y-3 shadow-sm">
+        <div className="p-6 bg-white rounded-2xl border border-neutral-300 space-y-3 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <h3 className="text-base font-bold text-neutral-900">
               {EDUCATION.school}
@@ -436,7 +429,7 @@ export default function AboutPage() {
           {SKILLS.map((grp) => (
             <div
               key={grp.category}
-              className="p-5 bg-white rounded-2xl border border-neutral-200/80 space-y-2.5 shadow-sm"
+              className="p-5 bg-white rounded-2xl border border-neutral-300 space-y-2.5 shadow-sm"
             >
               <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                 {grp.category}
@@ -466,7 +459,7 @@ export default function AboutPage() {
           {PROJECTS.map((proj) => (
             <div
               key={proj.title}
-              className="p-6 bg-white rounded-2xl border border-neutral-200/80 space-y-3 hover:border-blue-300 transition-colors shadow-sm"
+              className="p-6 bg-white rounded-2xl border border-neutral-300 space-y-3 hover:border-blue-400 transition-colors shadow-sm"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                 <div>
@@ -525,6 +518,7 @@ export default function AboutPage() {
           nghệ.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <ResumeActionButton variant="about-cta" />
           <a
             href="mailto:pthuy200307@gmail.com"
             className="px-4 py-2.5 rounded-xl bg-white text-neutral-900 text-xs sm:text-sm font-semibold hover:bg-neutral-100 transition-colors"

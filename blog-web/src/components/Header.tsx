@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getAuthToken } from "@/lib/auth";
+import ResumeActionButton from "@/components/ResumeActionButton";
 
 export default function Header() {
   const pathname = usePathname();
@@ -121,8 +122,8 @@ export default function Header() {
             </svg>
           </a>
 
-          {/* Admin Action Button (only visible when already authenticated) */}
-          {isLoggedIn && (
+          {/* Admin Action Button or Public Resume Download Button */}
+          {isLoggedIn ? (
             <Link
               href="/admin/posts"
               prefetch={false}
@@ -131,6 +132,8 @@ export default function Header() {
               <span>⚡</span>
               <span className="hidden sm:inline">Quản trị</span> CMS
             </Link>
+          ) : (
+            <ResumeActionButton variant="header" />
           )}
         </nav>
       </div>

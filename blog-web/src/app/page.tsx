@@ -71,7 +71,7 @@ export default async function HomePage() {
         ].map((item, idx) => (
           <div
             key={idx}
-            className="p-4 bg-white rounded-2xl border border-neutral-200/80 shadow-sm space-y-1"
+            className="p-4 bg-white rounded-2xl border border-neutral-300 shadow-sm space-y-1"
           >
             <div className="text-xs font-bold text-neutral-900">{item.label}</div>
             <div className="text-[11px] text-neutral-500">{item.desc}</div>

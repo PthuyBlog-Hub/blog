@@ -6,6 +6,7 @@ import type {
   CreatePostInput,
   UpdatePostInput,
   UploadResponse,
+  Resume,
 } from "../types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api/v1";
@@ -200,4 +201,123 @@ export async function uploadImage(file: File, token: string, folder = "blog"): P
   }
 
   return res.json();
+}
+
+// Resumes (Public & Admin)
+export async function getActiveResume(): Promise<Resume | null> {
+  try {
+    const res = await fetch(`${API_URL}/resume/active`, {
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    return res.json();
+  } catch {
+    return null;
+  }
+}
+
+export async function getResumes(token: string): Promise<Resume[]> {
+  const res = await fetch(`${API_URL}/resumes`, {
+    cache: "no-store",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || "Không thể tải danh sách CV");
+  }
+
+  return res.json();
+}
+
+export async function uploadResume(
+  file: File,
+  title: string,
+  isPublic: boolean,
+  token: string
+): Promise<Resume> {
+  const formData = new FormData();
+  formData.append("file", file);
+  if (title.trim()) {
+    formData.append("title", title.trim());
+  }
+  formData.append("is_public", String(isPublic));
+
+  const res = await fetch(`${API_URL}/resumes`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    body: formData,
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || "Upload CV thất bại");
+  }
+
+  return res.json();
+}
+
+export async function toggleResumePublic(
+  id: number,
+  isPublic: boolean,
+  token: string
+): Promise<Resume> {
+  const res = await fetch(`${API_URL}/resumes/${id}/public`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ is_public: isPublic }),
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || "Không thể cập nhật trạng thái công khai của CV");
+  }
+
+  return res.json();
+}
+
+export async function updateResume(
+  id: number,
+  payload: { title: string; file_name?: string },
+  token: string
+): Promise<Resume> {
+  const res = await fetch(`${API_URL}/resumes/${id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      title: payload.title.trim(),
+      ...(payload.file_name?.trim() && { file_name: payload.file_name.trim() }),
+    }),
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || "Không thể cập nhật thông tin CV");
+  }
+
+  return res.json();
+}
+
+export async function deleteResume(id: number, token: string): Promise<void> {
+  const res = await fetch(`${API_URL}/resumes/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(errorData.error || "Không thể xóa CV");
+  }
 }

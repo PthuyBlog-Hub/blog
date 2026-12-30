@@ -115,13 +115,13 @@ export default async function PostDetailPage({ params }: PageProps) {
       )}
 
       {/* Post Content */}
-      <div className="bg-white p-6 sm:p-10 rounded-2xl border border-neutral-200/80 shadow-sm">
+      <div className="bg-white p-6 sm:p-10 rounded-2xl border border-neutral-300 shadow-sm">
         <MarkdownRenderer content={post.content} />
       </div>
 
       {/* Author Bio Footer */}
       <footer className="pt-6 border-t border-neutral-200">
-        <div className="p-6 bg-white rounded-2xl border border-neutral-200/80 flex flex-col sm:flex-row items-center sm:items-start gap-4">
+        <div className="p-6 bg-white rounded-2xl border border-neutral-300 flex flex-col sm:flex-row items-center sm:items-start gap-4">
           <div className="w-14 h-14 rounded-2xl overflow-hidden border border-neutral-200 shadow-sm shrink-0 bg-neutral-100">
             <img
               src="/avatar.jpg"

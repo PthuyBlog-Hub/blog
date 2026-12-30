@@ -21,7 +21,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="vi">
-      <body className="min-h-screen flex flex-col bg-neutral-50 text-neutral-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+      <body className="min-h-screen flex flex-col bg-neutral-100/60 text-neutral-900 antialiased selection:bg-blue-100 selection:text-blue-900">
         <PublicShell>{children}</PublicShell>
       </body>
     </html>
