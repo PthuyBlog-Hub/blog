@@ -38,7 +38,7 @@ export default async function HomePage() {
           </h1>
 
           <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-xl">
-            Chào mừng bạn đến với blog kỹ thuật của <strong>Phan Trọng Huy</strong>. Nơi chia sẻ kinh nghiệm thực chiến về <strong>Golang</strong>, <strong>PostgreSQL</strong>, <strong>Docker</strong> và kiến trúc phần mềm.
+            Chào mừng bạn đến với blog kỹ thuật của <strong>Phan Trọng Huy</strong>. Nơi chia sẻ kinh nghiệm thực chiến về <strong>C# / .NET</strong>, <strong>Golang</strong>, <strong>PostgreSQL</strong> và kiến trúc hệ thống doanh nghiệp.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -64,10 +64,10 @@ export default async function HomePage() {
       {/* Topics Highlights */}
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         {[
-          { label: "Golang & Gin", desc: "High-throughput API" },
-          { label: "PostgreSQL & GORM", desc: "Data modeling & query" },
-          { label: "Docker & Container", desc: "Containerized workflow" },
-          { label: "Next.js & React", desc: "Modern web frontend" },
+          { label: "C# & .NET (ASP.NET Core)", desc: "Enterprise APIs & Architecture" },
+          { label: "PostgreSQL & SQL Server", desc: "Data modeling & migration" },
+          { label: "Golang & Gin", desc: "High-concurrency REST APIs" },
+          { label: "Docker & Next.js", desc: "Containerized fullstack workflow" },
         ].map((item, idx) => (
           <div
             key={idx}

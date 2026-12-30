@@ -2,7 +2,7 @@ export const runtime = "edge";
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/api";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://pthuy.dev";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://blog-web-esy.pages.dev";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
