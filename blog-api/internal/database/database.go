@@ -28,10 +28,17 @@ func migrate() {
 		&models.User{},
 		&models.Tag{},
 		&models.Post{},
+		&models.Resume{},
 	)
 	if err != nil {
 		log.Fatal("❌ Migration thất bại:", err)
 	}
+
+	// Enforce at most one public resume at the database level
+	if err := DB.Exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_resumes_single_public ON resumes (is_public) WHERE is_public = true`).Error; err != nil {
+		log.Fatal("❌ Tạo index idx_resumes_single_public thất bại:", err)
+	}
+
 	log.Println("✅ Migration thành công")
 }
 
