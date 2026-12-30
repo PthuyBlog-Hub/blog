@@ -67,7 +67,7 @@ export default function AdminTagsPage() {
   };
 
   return (
-    <div className="max-w-4xl space-y-6">
+    <div className="w-full space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-neutral-900">
           Quản lý Thẻ Tag
@@ -84,7 +84,7 @@ export default function AdminTagsPage() {
       )}
 
       {/* Create Tag Form */}
-      <div className="p-6 bg-white rounded-2xl border border-neutral-200/80 shadow-sm space-y-4">
+      <div className="p-6 bg-white rounded-2xl border border-neutral-300/90 shadow-sm space-y-4">
         <h2 className="text-sm font-bold text-neutral-900">Tạo thẻ mới</h2>
         <form onSubmit={handleCreateTag} className="flex items-center gap-3">
           <input
@@ -92,13 +92,13 @@ export default function AdminTagsPage() {
             required
             value={newTagName}
             onChange={(e) => setNewTagName(e.target.value)}
-            placeholder="Tên thẻ (ví dụ: Golang, Docker, Microservices...)"
-            className="flex-1 px-3.5 py-2 text-sm rounded-xl bg-neutral-50 border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all placeholder:text-neutral-400"
+            placeholder="Tên thẻ (ví dụ: .NET, Golang, PostgreSQL, Docker...)"
+            className="flex-1 h-[42px] px-3.5 text-sm rounded-xl bg-neutral-50 border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all placeholder:text-neutral-400"
           />
           <button
             type="submit"
             disabled={submitting || !newTagName.trim()}
-            className="px-5 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs sm:text-sm font-semibold transition-all disabled:opacity-50 cursor-pointer shrink-0"
+            className="h-[42px] px-5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs sm:text-sm font-semibold transition-all disabled:opacity-50 cursor-pointer shrink-0"
           >
             {submitting ? "Đang tạo..." : "+ Thêm thẻ"}
           </button>
@@ -106,7 +106,7 @@ export default function AdminTagsPage() {
       </div>
 
       {/* Tags Table */}
-      <div className="bg-white rounded-2xl border border-neutral-200/80 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-neutral-300/90 shadow-sm overflow-hidden">
         {loading ? (
           <div className="text-center py-12 text-neutral-400 text-sm">
             Đang tải danh sách thẻ...
@@ -117,7 +117,7 @@ export default function AdminTagsPage() {
           </div>
         ) : (
           <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="bg-neutral-50/80 border-b border-neutral-200 text-neutral-500 font-semibold uppercase tracking-wider text-[11px]">
+            <thead className="bg-neutral-50/80 border-b border-neutral-300/80 text-neutral-500 font-semibold uppercase tracking-wider text-[11px]">
               <tr>
                 <th className="py-3 px-4">Tên thẻ</th>
                 <th className="py-3 px-4">Slug URL</th>
@@ -140,9 +140,13 @@ export default function AdminTagsPage() {
                       type="button"
                       onClick={() => handleDeleteTag(tag)}
                       disabled={deletingId === tag.id}
-                      className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 transition-colors disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 hover:border-rose-600 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all disabled:opacity-50 cursor-pointer"
+                      title="Xóa thẻ"
                     >
-                      {deletingId === tag.id ? "Đang xoá..." : "Xoá"}
+                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                      </svg>
+                      <span>{deletingId === tag.id ? "Đang xóa..." : "Xóa"}</span>
                     </button>
                   </td>
                 </tr>

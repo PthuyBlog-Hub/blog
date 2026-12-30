@@ -184,7 +184,7 @@ export default function PostEditor({ initialPost }: PostEditorProps) {
       )}
 
       {/* Post Metadata Card */}
-      <div className="p-6 bg-white rounded-2xl border border-neutral-200/80 shadow-sm space-y-5">
+      <div className="p-6 bg-white rounded-2xl border border-neutral-300/90 shadow-sm space-y-5">
         {/* Title */}
         <div className="space-y-1">
           <label className="text-xs font-bold uppercase tracking-wider text-neutral-600">
@@ -196,7 +196,7 @@ export default function PostEditor({ initialPost }: PostEditorProps) {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Ví dụ: Tối ưu hoá truy vấn PostgreSQL trong Go Gin API..."
-            className="w-full px-4 py-2.5 text-base font-bold rounded-xl bg-neutral-50 border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all placeholder:font-normal placeholder:text-neutral-400"
+            className="w-full px-4 py-2.5 text-base font-bold rounded-xl bg-neutral-50 border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all placeholder:font-normal placeholder:text-neutral-400"
           />
         </div>
 
@@ -263,7 +263,7 @@ export default function PostEditor({ initialPost }: PostEditorProps) {
                 value={thumbnail}
                 onChange={(e) => setThumbnail(e.target.value)}
                 placeholder="https://res.cloudinary.com/..."
-                className="flex-1 px-3 py-2 text-xs rounded-xl bg-neutral-50 border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all placeholder:text-neutral-400"
+                className="flex-1 px-3 py-2 text-xs rounded-xl bg-neutral-50 border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all placeholder:text-neutral-400"
               />
               <label className="px-3.5 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-semibold cursor-pointer shrink-0 transition-colors">
                 {uploading ? "Đang tải..." : "Tải ảnh lên"}
@@ -326,7 +326,7 @@ export default function PostEditor({ initialPost }: PostEditorProps) {
       {/* Editor & Preview Section */}
       <div className="space-y-3">
         {/* Editor Controls & View Switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-2 bg-white rounded-2xl border border-neutral-200/80 shadow-sm text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-2 bg-white rounded-2xl border border-neutral-300/90 shadow-sm text-xs">
           {/* Quick Markdown Toolbar */}
           <div className="flex flex-wrap items-center gap-1 text-neutral-600 font-semibold">
             <button
@@ -455,7 +455,7 @@ export default function PostEditor({ initialPost }: PostEditorProps) {
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Nội dung bài viết sử dụng cú pháp Markdown..."
-              className="w-full p-4 text-sm font-mono rounded-2xl bg-white border border-neutral-200/80 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-sm leading-relaxed resize-y placeholder:font-sans placeholder:text-neutral-400"
+              className="w-full p-4 text-sm font-mono rounded-2xl bg-white border border-neutral-300/90 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-sm leading-relaxed resize-y placeholder:font-sans placeholder:text-neutral-400"
             />
           </div>
 
@@ -465,7 +465,7 @@ export default function PostEditor({ initialPost }: PostEditorProps) {
               viewMode === "write" ? "hidden" : viewMode === "preview" ? "col-span-2" : ""
             }`}
           >
-            <div className="p-6 bg-white rounded-2xl border border-neutral-200/80 shadow-sm min-h-[500px] overflow-y-auto">
+            <div className="p-6 bg-white rounded-2xl border border-neutral-300/90 shadow-sm min-h-[500px] overflow-y-auto">
               <div className="border-b border-neutral-100 pb-3 mb-4 text-xs font-bold uppercase tracking-wider text-neutral-400">
                 Giao diện xem trước thời gian thực
               </div>

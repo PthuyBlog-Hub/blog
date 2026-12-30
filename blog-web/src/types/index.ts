@@ -58,3 +58,15 @@ export interface UploadResponse {
   public_id: string;
   message: string;
 }
+
+export interface Resume {
+  id: number;
+  title: string;
+  file_name: string;
+  mime_type: string;
+  file_size: number;
+  is_public: boolean;
+  download_count: number;
+  created_at: string;
+  updated_at: string;
+}

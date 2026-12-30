@@ -140,6 +140,28 @@ func Setup(cfg *config.Config) *gin.Engine {
 			upload.DELETE("", uploadHandler.DeleteImage)
 			upload.DELETE("/", uploadHandler.DeleteImage)
 		}
+
+		resumeHandler := handlers.NewResumeHandler()
+		// Public singleton endpoints (separate prefix from /resumes/:id to avoid Gin radix conflict)
+		resumePublic := v1.Group("/resume")
+		{
+			resumePublic.GET("/active", resumeHandler.GetActiveResume)
+			resumePublic.GET("/active/file", resumeHandler.DownloadActiveResume)
+		}
+
+		// Admin resume management endpoints
+		resumes := v1.Group("/resumes")
+		resumes.Use(middleware.AuthRequired(cfg.JWTSecret))
+		{
+			resumes.GET("", resumeHandler.GetResumes)
+			resumes.GET("/", resumeHandler.GetResumes)
+			resumes.POST("", resumeHandler.UploadResume)
+			resumes.POST("/", resumeHandler.UploadResume)
+			resumes.GET("/:id/file", resumeHandler.DownloadResumeByID)
+			resumes.PATCH("/:id", resumeHandler.UpdateResume)
+			resumes.PATCH("/:id/public", resumeHandler.ToggleResumePublic)
+			resumes.DELETE("/:id", resumeHandler.DeleteResume)
+		}
 	}
 
 	return r

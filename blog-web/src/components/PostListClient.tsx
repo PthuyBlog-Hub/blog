@@ -31,7 +31,7 @@ export default function PostListClient({ initialPosts, tags }: PostListClientPro
   return (
     <div id="posts" className="space-y-8 scroll-mt-24">
       {/* Search and Filter Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 bg-white rounded-2xl border border-neutral-200/80 shadow-sm">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 bg-white rounded-2xl border border-neutral-300 shadow-sm">
         {/* Tag Filters */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
           <button
@@ -88,7 +88,7 @@ export default function PostListClient({ initialPosts, tags }: PostListClientPro
 
       {/* Post List */}
       {filteredPosts.length === 0 ? (
-        <div className="text-center py-16 px-4 bg-white rounded-2xl border border-neutral-200/80">
+        <div className="text-center py-16 px-4 bg-white rounded-2xl border border-neutral-300">
           <div className="w-12 h-12 mx-auto rounded-full bg-neutral-100 text-neutral-400 flex items-center justify-center text-xl mb-3">
             🔍
           </div>
@@ -124,7 +124,7 @@ export default function PostListClient({ initialPosts, tags }: PostListClientPro
             return (
               <article
                 key={post.id}
-                className="group flex flex-col bg-white rounded-2xl border border-neutral-200/80 overflow-hidden hover:border-neutral-300 hover:shadow-md transition-all duration-200"
+                className="group flex flex-col bg-white rounded-2xl border border-neutral-300 overflow-hidden hover:border-neutral-300 hover:shadow-md transition-all duration-200"
               >
                 {/* Thumbnail */}
                 <Link href={`/posts/${post.slug}`} className="block aspect-[16/9] w-full bg-neutral-100 overflow-hidden relative">

@@ -59,9 +59,11 @@ jobs:
         working-directory: ./blog-web
         run: npm ci
 
-      - name: Type Check
+      - name: Generate Next.js Types & Type Check
         working-directory: ./blog-web
-        run: npx tsc --noEmit
+        run: |
+          npx next typegen
+          npx tsc --noEmit
 
       - name: Build Next.js
         working-directory: ./blog-web
